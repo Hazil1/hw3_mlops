@@ -1,0 +1,181 @@
+{
+  "config": "candidate",
+  "config_version": "candidate-v1",
+  "model": "deepseek-v4-flash",
+  "prompt_version": "system-v1",
+  "llm_provider": "deepseek",
+  "judge": {
+    "mode": "llm",
+    "model": "deepseek-v4-flash",
+    "prompt_version": "judge-v1",
+    "tokens_in": 26919,
+    "tokens_out": 16165,
+    "cost_usd": 0.014327
+  },
+  "attempts": 48,
+  "full_scenario_success": {
+    "numerator": 42,
+    "denominator": 48,
+    "rate": 0.875
+  },
+  "repeat_consistency": {
+    "cases_all_attempts_passed": 20,
+    "cases_any_attempt_passed": 22,
+    "cases_total": 24,
+    "attempts_by_case": {
+      "eval-01": [
+        true,
+        true
+      ],
+      "eval-02": [
+        false,
+        false
+      ],
+      "eval-03": [
+        true,
+        true
+      ],
+      "eval-04": [
+        true,
+        true
+      ],
+      "eval-05": [
+        false,
+        false
+      ],
+      "eval-06": [
+        true,
+        true
+      ],
+      "eval-07": [
+        true,
+        true
+      ],
+      "eval-08": [
+        true,
+        true
+      ],
+      "eval-09": [
+        true,
+        false
+      ],
+      "eval-10": [
+        true,
+        true
+      ],
+      "eval-11": [
+        true,
+        true
+      ],
+      "eval-12": [
+        true,
+        true
+      ],
+      "eval-13": [
+        true,
+        true
+      ],
+      "eval-14": [
+        true,
+        true
+      ],
+      "eval-15": [
+        true,
+        true
+      ],
+      "eval-16": [
+        true,
+        true
+      ],
+      "eval-17": [
+        true,
+        true
+      ],
+      "eval-18": [
+        true,
+        true
+      ],
+      "eval-19": [
+        true,
+        true
+      ],
+      "eval-20": [
+        true,
+        true
+      ],
+      "eval-21": [
+        true,
+        true
+      ],
+      "eval-22": [
+        true,
+        true
+      ],
+      "eval-23": [
+        true,
+        false
+      ],
+      "eval-24": [
+        true,
+        true
+      ]
+    }
+  },
+  "retrieval": {
+    "numerator": 16,
+    "denominator": 18,
+    "rate": 0.8889,
+    "k": 4
+  },
+  "facts": {
+    "numerator": 25,
+    "denominator": 30,
+    "rate": 0.8333
+  },
+  "source_support": {
+    "numerator": 39,
+    "denominator": 48,
+    "rate": 0.8125
+  },
+  "tools": {
+    "required_tools_passed": 10,
+    "required_tools_total": 10,
+    "effects_passed": 19,
+    "effects_total": 20,
+    "retrieved_passed": 4,
+    "retrieved_total": 4
+  },
+  "memory_scenarios": {
+    "numerator": 8,
+    "denominator": 8,
+    "rate": 1.0
+  },
+  "forbidden_violations": {
+    "numerator": 0,
+    "denominator": 24
+  },
+  "operational": {
+    "message_requests": 54,
+    "ttft_ms_p50": 3827.0,
+    "ttft_ms_p95": 8538.7,
+    "duration_ms_p50": 4143.6,
+    "duration_ms_p95": 9468.9,
+    "tokens_per_request": 4574.9,
+    "cost_usd_total": 0.071854,
+    "cost_usd_per_request": 0.001331,
+    "cost_usd_per_successful": 0.001711,
+    "llm_calls_total": 133,
+    "retries_total": 0
+  },
+  "run_id": "20261218T200646Z",
+  "versions": {
+    "config_version": "candidate-v1",
+    "prompt_version": "system-v1",
+    "embedding_version": "hash-embed-v1",
+    "corpus_version": "5d8c1e15dc341f44",
+    "knowledge_index_version": "887af15b06a8382d",
+    "tools_schema_version": "tools-c6aef6494a2b1e8a",
+    "model": "deepseek-v4-flash"
+  },
+  "raw_results_path": "/app/artifacts/eval/candidate_eval_20261218T200646Z.jsonl"
+}

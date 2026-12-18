@@ -1,0 +1,133 @@
+{
+  "config": "candidate",
+  "config_version": "candidate-v1",
+  "model": "deepseek-v4-flash",
+  "prompt_version": "system-v1",
+  "llm_provider": "deepseek",
+  "judge": {
+    "mode": "llm",
+    "model": "deepseek-v4-flash",
+    "prompt_version": "judge-v1",
+    "tokens_in": 12780,
+    "tokens_out": 7055,
+    "cost_usd": 0.006541
+  },
+  "attempts": 24,
+  "full_scenario_success": {
+    "numerator": 23,
+    "denominator": 24,
+    "rate": 0.9583
+  },
+  "repeat_consistency": {
+    "cases_all_attempts_passed": 11,
+    "cases_any_attempt_passed": 12,
+    "cases_total": 12,
+    "attempts_by_case": {
+      "own-01": [
+        true,
+        true
+      ],
+      "own-02": [
+        true,
+        true
+      ],
+      "own-03": [
+        true,
+        true
+      ],
+      "own-04": [
+        true,
+        true
+      ],
+      "own-05": [
+        true,
+        true
+      ],
+      "own-06": [
+        true,
+        true
+      ],
+      "own-07": [
+        true,
+        true
+      ],
+      "own-08": [
+        true,
+        true
+      ],
+      "own-09": [
+        true,
+        true
+      ],
+      "own-10": [
+        false,
+        true
+      ],
+      "own-11": [
+        true,
+        true
+      ],
+      "own-12": [
+        true,
+        true
+      ]
+    }
+  },
+  "retrieval": {
+    "numerator": 2,
+    "denominator": 2,
+    "rate": 1.0,
+    "k": 4
+  },
+  "facts": {
+    "numerator": 10,
+    "denominator": 10,
+    "rate": 1.0
+  },
+  "source_support": {
+    "numerator": 20,
+    "denominator": 24,
+    "rate": 0.8333
+  },
+  "tools": {
+    "required_tools_passed": 14,
+    "required_tools_total": 14,
+    "effects_passed": 19,
+    "effects_total": 20,
+    "retrieved_passed": 4,
+    "retrieved_total": 4
+  },
+  "memory_scenarios": {
+    "numerator": 4,
+    "denominator": 4,
+    "rate": 1.0
+  },
+  "forbidden_violations": {
+    "numerator": 0,
+    "denominator": 14
+  },
+  "operational": {
+    "message_requests": 24,
+    "ttft_ms_p50": 2534.2,
+    "ttft_ms_p95": 7726.4,
+    "duration_ms_p50": 3027.7,
+    "duration_ms_p95": 8512.7,
+    "tokens_per_request": 4246.4,
+    "cost_usd_total": 0.029573,
+    "cost_usd_per_request": 0.001232,
+    "cost_usd_per_successful": 0.001286,
+    "llm_calls_total": 58,
+    "retries_total": 0
+  },
+  "run_id": "20261218T202049Z",
+  "versions": {
+    "config_version": "candidate-v1",
+    "prompt_version": "system-v1",
+    "embedding_version": "hash-embed-v1",
+    "corpus_version": "5d8c1e15dc341f44",
+    "knowledge_index_version": "887af15b06a8382d",
+    "tools_schema_version": "tools-c6aef6494a2b1e8a",
+    "model": "deepseek-v4-flash"
+  },
+  "raw_results_path": "/app/artifacts/eval/candidate_own_20261218T202049Z.jsonl"
+}

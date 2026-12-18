@@ -1,0 +1,84 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus
+      POSTGRES_DB: nimbus
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/6333'"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"
+      - "4318:4318"
+
+  domain-api:
+    build: .
+    command: uvicorn domain.main:app --host 0.0.0.0 --port 8100
+    environment:
+      DATABASE_URL: postgresql+psycopg://nimbus:nimbus@postgres:5432/nimbus
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-internal-dev-token}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8100:8100"
+
+  app:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql+psycopg://nimbus:nimbus@postgres:5432/nimbus
+      QDRANT_URL: http://qdrant:6333
+      DOMAIN_API_URL: http://domain-api:8100
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-internal-dev-token}
+      LLM_PROVIDER: ${LLM_PROVIDER:-deepseek}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-v4-flash}
+      AGENT_CONFIG: ${AGENT_CONFIG:-configs/baseline.yaml}
+      OTEL_ENABLED: "true"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      TOKEN_ALICE: ${TOKEN_ALICE:-dev-token-alice}
+      TOKEN_ANTON: ${TOKEN_ANTON:-dev-token-anton}
+      TOKEN_OLGA: ${TOKEN_OLGA:-dev-token-olga}
+      TOKEN_BORIS: ${TOKEN_BORIS:-dev-token-boris}
+    volumes:
+      - ./data:/app/data:ro
+      - ./configs:/app/configs:ro
+      - ./prompts:/app/prompts:ro
+      - ./artifacts:/app/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      domain-api:
+        condition: service_started
+      jaeger:
+        condition: service_started
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:
+  qdrant_data:

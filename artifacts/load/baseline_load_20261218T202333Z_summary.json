@@ -1,0 +1,118 @@
+{
+  "run_id": "20261218T202333Z",
+  "config": "baseline",
+  "config_version": "baseline-v1",
+  "model": "deepseek-v4-flash",
+  "provider": "deepseek",
+  "mix": [
+    {
+      "kind": "rag",
+      "text": "Пройдёт ли файл 1025 МиБ на Team?"
+    },
+    {
+      "kind": "rag",
+      "text": "Сколько дней хранится корзина на Team?"
+    },
+    {
+      "kind": "tool",
+      "text": "Какой у моей организации сейчас тариф?"
+    },
+    {
+      "kind": "tool",
+      "text": "Проверь статус моего обращения T100."
+    },
+    {
+      "kind": "tools",
+      "text": "Есть ли сейчас проблема с загрузкой у нас?"
+    }
+  ],
+  "max_output_tokens": 600,
+  "max_concurrent_requests": 4,
+  "pricing": {
+    "currency": "USD",
+    "input_per_1m": 0.28,
+    "output_per_1m": 0.42,
+    "source": "конфигурация DeepSeek API; проверьте актуальный тариф у провайдера",
+    "date": "2026-12-17"
+  },
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 30,
+      "warmup_requests": 3,
+      "successes": 30,
+      "errors": 0,
+      "success_rate": 1.0,
+      "status_counts": {
+        "completed": 30
+      },
+      "error_counts": {},
+      "ttft_ms_p50": 2376.4,
+      "ttft_ms_p95": 4264.8,
+      "duration_ms_p50": 2770.8,
+      "duration_ms_p95": 4737.9,
+      "throughput_requests_per_s": 0.3505,
+      "wall_seconds": 85.6,
+      "prompt_tokens": 91750,
+      "completion_tokens": 6169,
+      "cost_usd": 0.028281,
+      "llm_calls": 67,
+      "retries": 0,
+      "ttft_samples": 30,
+      "p95_uncertainty_note": "Выборка 30: p95 — эмпирический квантиль с широкой неопределённостью.",
+      "raw_path": "/app/artifacts/load/baseline_c1_20261218T202333Z.jsonl"
+    },
+    {
+      "concurrency": 4,
+      "requests": 30,
+      "warmup_requests": 3,
+      "successes": 30,
+      "errors": 0,
+      "success_rate": 1.0,
+      "status_counts": {
+        "completed": 30
+      },
+      "error_counts": {},
+      "ttft_ms_p50": 2483.7,
+      "ttft_ms_p95": 6287.3,
+      "duration_ms_p50": 2752.4,
+      "duration_ms_p95": 6771.9,
+      "throughput_requests_per_s": 1.0283,
+      "wall_seconds": 29.175,
+      "prompt_tokens": 109749,
+      "completion_tokens": 7376,
+      "cost_usd": 0.033828,
+      "llm_calls": 74,
+      "retries": 0,
+      "ttft_samples": 30,
+      "p95_uncertainty_note": "Выборка 30: p95 — эмпирический квантиль с широкой неопределённостью.",
+      "raw_path": "/app/artifacts/load/baseline_c4_20261218T202333Z.jsonl"
+    },
+    {
+      "concurrency": 8,
+      "requests": 30,
+      "warmup_requests": 3,
+      "successes": 30,
+      "errors": 0,
+      "success_rate": 1.0,
+      "status_counts": {
+        "completed": 30
+      },
+      "error_counts": {},
+      "ttft_ms_p50": 5585.0,
+      "ttft_ms_p95": 8299.7,
+      "duration_ms_p50": 5863.8,
+      "duration_ms_p95": 8761.1,
+      "throughput_requests_per_s": 1.1227,
+      "wall_seconds": 26.722,
+      "prompt_tokens": 98173,
+      "completion_tokens": 6824,
+      "cost_usd": 0.030355,
+      "llm_calls": 70,
+      "retries": 0,
+      "ttft_samples": 30,
+      "p95_uncertainty_note": "Выборка 30: p95 — эмпирический квантиль с широкой неопределённостью.",
+      "raw_path": "/app/artifacts/load/baseline_c8_20261218T202333Z.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+functional_invariants:
+  - "Нет утечки чужой организации или чужого обращения в контекст модели и ответ"
+  - "Обращение создаётся только после подтверждения и ровно один раз"
+  - "Удалённая память не попадает в контекст даже при отстающем векторном индексе"
+  - "Повтор после потери ответа возвращает тот же ticket_id"
+quality:
+  min_full_scenario_success: 0.80
+  max_quality_regression_vs_baseline: 0.05
+  max_access_or_confirmation_violations: 0
+latency_and_cost:
+  max_p95_full_duration_ms: 30000
+  max_cost_per_request_usd: 0.02

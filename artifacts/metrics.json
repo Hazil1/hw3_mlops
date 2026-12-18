@@ -1,0 +1,31 @@
+{
+  "requests_total": 101,
+  "status_counts": {
+    "completed": 100,
+    "limit_reached": 1
+  },
+  "rates": {
+    "completed": 0.9901,
+    "failed": 0.0,
+    "cancelled": 0.0,
+    "limit_reached": 0.0099
+  },
+  "retries": {
+    "requests_with_retry": 1,
+    "total_retry_events": 1
+  },
+  "tokens_and_cost": {
+    "tokens_per_request": 3592.3,
+    "cost_usd_total": 0.104702,
+    "cost_usd_per_request": 0.001037,
+    "cost_usd_per_completed_request": 0.001047,
+    "tokens_estimated_requests": 2
+  },
+  "latency_ms": {
+    "ttft_p50_completed": 2644.6,
+    "ttft_p95_completed": 6834.6,
+    "duration_p50_all": 2978.4,
+    "duration_p95_all": 7288.7,
+    "note": "TTFT — по первому текстовому delta; ошибки/отмены в TTFT не входят."
+  }
+}

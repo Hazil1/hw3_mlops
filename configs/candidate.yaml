@@ -1,0 +1,45 @@
+version: candidate-v1
+name: candidate
+prompt_version: system-v1
+prompt_file: prompts/system_v1.txt
+
+llm:
+  model: deepseek-v4-flash
+  temperature: 0.1
+  max_output_tokens: 600
+  timeout_s: 20
+  max_retries: 2
+  retry_backoff_s: 0.5
+  pricing:
+    currency: USD
+    input_per_1m: 0.28
+    output_per_1m: 0.42
+    source: "конфигурация DeepSeek API; проверьте актуальный тариф у провайдера"
+    date: "2026-12-17"
+
+limits:
+  max_steps: 6
+  max_tool_calls: 8
+  max_same_tool_call: 2
+  max_input_tokens: 6000
+  max_output_tokens_per_request: 1400
+  request_timeout_s: 40
+  max_concurrent_requests: 4
+
+context:
+  history_max_messages: 8
+  memory_top_k: 3
+
+search:
+  top_k: 4
+  fetch_k: 10
+  rerank: true
+  min_score: 0.05
+
+chunking:
+  max_chars: 400
+  overlap_chars: 60
+
+embedding:
+  version: hash-embed-v1
+  dimension: 384
